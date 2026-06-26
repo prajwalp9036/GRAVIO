@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravio · Automobile Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: #e8ecf0;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #141414;
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      padding: 2.5rem 2.8rem;
+      border: 1px solid #2a2a2a;
+    }
+
+    .brand-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .brand-title h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      margin-bottom: 0.1rem;
+    }
+    .brand-title .tagline {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #aab8c5;
+      margin-top: 0.1rem;
+    }
+    .brand-title .sub-tag {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: #7a8b9b;
+      margin-top: 0.2rem;
+    }
+
+    .brand-contact {
+      text-align: right;
+      background: #1e1e1e;
+      padding: 0.6rem 1.6rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #d0d8e0;
+      border: 1px solid #2e2e2e;
+    }
+    .brand-contact span {
+      display: inline-block;
+      margin-left: 0.8rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      background: #1a1a1a;
+      padding: 1.5rem 1.8rem;
+      border-radius: 18px;
+      margin-bottom: 2.5rem;
+      border: 1px solid #2a2a2a;
+    }
+    .feature-item {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #e8ecf0;
+    }
+    .feature-item small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #8a9aa8;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #ffffff;
+      border-bottom: 1px solid #2a2a2a;
+      padding-bottom: 0.5rem;
+      margin: 2rem 0 1.2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .section-title span {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #7a8b9b;
+    }
+
+    .category-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      background: #1a1a1a;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      margin-bottom: 2rem;
+      border: 1px solid #2a2a2a;
+    }
+    .category-pill {
+      font-weight: 500;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #d0d8e0;
+      background: #141414;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #2e2e2e;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .category-pill:hover {
+      background-color: #2a2a31;
+      border-color: #4a5a6a;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.5rem 1.2rem;
+      margin: 1.5rem 0 2rem 0;
+    }
+
+    .product-card {
+      background: #141414;
+      border-radius: 16px;
+      padding: 0.6rem 0.6rem 1rem 0.6rem;
+      border: 1px solid #2a2a2a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      transition: 0.15s ease;
+      text-align: center;
+    }
+    .product-card:hover {
+      border-color: #4a5a6a;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+      background: #1a1a1a;
+    }
+
+    /* FIXED: Product image container - full width with aspect ratio */
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1e1e1e;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 0.3rem;
+      border: 1px solid #2a2a2a;
+    }
+
+    /* FIXED: Image styling - fills the box properly */
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* Placeholder text style */
+    .product-image .placeholder {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #8a9aa8;
+      border: 1px solid #2e2e2e;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+    }
+
+    .product-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #d0d8e0;
+      padding-top: 0.4rem;
+      margin-top: 0.2rem;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .category-head {
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #ffffff;
+      border-left: 5px solid #4a7aab;
+      padding-left: 1rem;
+      margin: 2rem 0 1rem 0;
+    }
+
+    /* ========== FOOTER STYLES ========== */
+.footer-contact {
+  margin-top: 3rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid #2a2a2a;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Fallback if no image */
+.footer-logo .logo-placeholder {
+  font-size: 0.6rem;
+  color: #5a6a7a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footer-phone {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #d0d8e0;
+}
+
+.footer-email {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: #7a8b9b;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-right .website a {
+  text-decoration: none;
+  color: #d0d8e0;
+  font-weight: 500;
+  font-size: 1rem;
+  border-bottom: 1px solid #3a4a5a;
+  padding-bottom: 2px;
+  transition: 0.15s ease;
+}
+
+.footer-right .website a:hover {
+  color: #7ab0e0;
+  border-bottom-color: #7ab0e0;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1e1e1e;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 0.75rem;
+  color: #4a5a6a;
+  letter-spacing: 0.3px;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+  .footer-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .footer-left {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .footer-right {
+    width: 100%;
+    text-align: left;
+  }
+  .footer-bottom {
+    text-align: left;
+  }
+}
+    .note {
+      text-align: right;
+      font-size: 0.75rem;
+      color: #5a6a7a;
+      margin-top: 1.2rem;
+      border-top: 1px solid #2a2a2a;
+      padding-top: 0.8rem;
+    }
+
+
+    @media (max-width: 680px) {
+      .container { padding: 1.5rem 1rem; }
+      .brand-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .brand-contact { text-align: left; width: 100%; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .footer-contact { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+      .brand-title h1 { font-size: 2.2rem; }
+      .section-title { font-size: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand-header">
+    <div class="brand-title">
+      <h1>Gravio</h1>
+      <div class="tagline">Premium Automobile Enhancement Solutions</div>
+      <div class="sub-tag">Elevating your drive with quality accessories designed for style and performance.</div>
+    </div>
+    <div class="brand-contact">
+      <span>TEL:- 9810030615</span>
+      <span>MAIL:-info@gravio.co.in</span>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-item">End-to-End Industry Expertise <small>R&amp;D · manufacturing · sourcing · sales</small></div>
+    <div class="feature-item">Execution-Driven Leadership <small>strategy → action · scalable growth</small></div>
+    <div class="feature-item">Customer-Led, Commercial Innovation <small>market insight · engineering</small></div>
+  </div>
+
+  <div class="section-title">
+    Category Overview
+    <span>— Product Portfolio</span>
+  </div>
+
+  <div class="category-row">
+    <span class="category-pill">Emergency &amp; Safety Assist</span>
+    <span class="category-pill">Utility and Convenience</span>
+    <span class="category-pill">Comfort &amp; Ergonomics</span>
+    <span class="category-pill">Electronics</span>
+    <span class="category-pill">Styling &amp; Branding</span>
+  </div>
+
+  <!-- ========== EMERGENCY ========== -->
+  <div class="category-head">Emergency &amp; Safety Assist</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="triangle-reflector-warning-kit-133831800293303467-1290x1444.webp" alt="Reflective Warning Triangle" />
+      </div>
+      <div class="product-name">Reflective Warning Triangle</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="first-aid-kit-screenshot.png" alt="Reflective Warning Triangle" />
+      </div>
+      <div class="product-name">First Aid Kit</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="71JLtQBhoHL.jpg" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Tool Kit &amp; Jack</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="91OivaasA+L.jpg" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Tyre Inflator Kit</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="TES.PRE.820378343_1690351921505.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Tyre Pressure Gauge</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+       <img src="shopping.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Puncture Kit</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+       <img src="shopping (1).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Jumper Cable</div>
+    </div>
+  </div>
+
+  <!-- ========== UTILITY ========== -->
+  <div class="category-head">Utility and Convenience</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="AUT.CAR.98300535_1684503371515.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Floor Mat</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="images.jpg" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Boot Organiser</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="shopping.avif" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Pet Car Seat Cover</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+       <img src="download.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Car Air Purifier</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="21w9umQjYvL._SX342_SY445_QL70_FMwebp_.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Car Dustbin</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="shopping (2).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Microfiber Cloth</div>
+    </div>
+  </div>
+
+  <!-- ========== COMFORT ========== -->
+  <div class="category-head">Comfort and Ergonomics</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="shopping (3).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Seat Covers</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="shopping (1).avif" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Head Cushion</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="41ijdL8mKJL._SY300_SX300_QL70_FMwebp_.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Backrest Cushion</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="MED.BAC.26836307_1668335163929.webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Tail Bone Coccyx Cushion</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="autofit-premium-black-and-red-double-quilted-car-cushion-set-of-2-universal-for-all-cars-722335.jpg" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Square Cushion</div>
+    </div>
+  </div>
+
+  <!-- ========== ELECTRONICS ========== -->
+  <div class="category-head">Electronics</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="shopping (4).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Android Screens (Infotainment)</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="download (1).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Rear Headrest Android</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+        <img src="shopping (5).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Carplay to Android AI Box</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="shopping (6).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Wireless Chargers</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="shopping (7).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">360° DVR Dash &amp; Reverse Cams</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="download (2).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Speakers</div>
+    </div>
+    <div class="product-card">
+      <div class="product-image">
+         <img src="shopping (8).webp" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">LED Lights</div>
+    </div>
+  </div>
+
+  <!-- ========== STYLING ========== -->
+  <div class="category-head">Styling and Branding</div>
+  <div class="product-grid" style="margin-bottom: 0.5rem;">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="images (1).jpg" alt="Reflective Warning Triangle">
+      </div>
+      <div class="product-name">Styling &amp; Branding</div>
+    </div>
+  </div>
+
+  
+  <div class="footer-contact">
+    <div class="footer-left">
+      <div class="footer-logo">
+        
+        <img src="images (2).jpg" alt="Gravio Logo" />
+      </div>
+      <div class="footer-info">
+        <div class="footer-phone">9810030615</div>
+        <div class="footer-email">info@gravio.co.in</div>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="website">
+        <a href="#">www.gravio.co.in</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Gravio. All rights reserved.</p>
+  </div>
+</body>
+</html>
